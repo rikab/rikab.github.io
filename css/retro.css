@@ -1,15 +1,12 @@
-/* =============================================================================
-   retro.css — 1990s viewing mode
-   ----------------------------------------------------------------------------
-   Every rule below is scoped under `body.retro`. Modern site is untouched.
-
-   Edit liberally. The first block is the palette (six tokens); change those
-   and the whole retro look re-themes. Sections below are grouped by area
-   (hero / cards / talks / footer / decorations).
-   ========================================================================== */
+/* retro mode */
 
 body.retro {
-  /* ---------- palette (one place to retheme everything) ---------- */
+  /* new plot colors */
+  --chart-grid:   #888;
+  --chart-axis:   #000;
+  --chart-text:   #000;
+
+  /* retro palette */
   --r-bg:        #008080;     /* CGA teal */
   --r-fg:        #ffff00;     /* default yellow text on teal */
   --r-paper:     #c0c0c0;     /* Win95 grey panel */
@@ -22,18 +19,19 @@ body.retro {
   --r-cyan:      #00ffff;
   --r-orange:    #ff8c00;
 
-  /* tiled SVG starfield (no asset file required) */
+  /* tiled starfield  */
   background:
     var(--r-bg)
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><g fill='%23ffff00' opacity='0.85'><circle cx='4' cy='4' r='1'/><circle cx='14' cy='9' r='0.7'/><circle cx='24' cy='5' r='0.9'/><circle cx='8' cy='18' r='0.6'/><circle cx='20' cy='22' r='1'/><circle cx='28' cy='28' r='0.8'/></g></svg>")
     repeat;
   color: var(--r-fg);
+
   font-family: 'Times New Roman', Times, serif;
   font-size: 16px;
-  text-align: center;            /* center EVERYTHING — peak 90s */
+  text-align: center;     
 }
 
-/* ---------- toggle button (also styled in modern mode for placement) ---------- */
+/* toggle button */
 #viewmode-toggle {
   position: fixed;
   top: 14px; left: 14px;
@@ -65,9 +63,7 @@ body.retro #viewmode-toggle {
 }
 body.retro #viewmode-toggle:active { border-style: inset; }
 
-/* ============================================================================
-   GLOBAL RETRO RULES
-   ========================================================================= */
+/* global retro rules */
 body.retro a            { color: var(--r-link); text-decoration: underline; }
 body.retro a:visited    { color: var(--r-link-vis); }
 body.retro a:active     { color: var(--r-link-act); }
@@ -87,11 +83,11 @@ body.retro hr {
   margin: 2rem auto;
   width: 90%;
 }
-body.retro .hero-canvas { display: none; }       /* kill the Feynman canvas */
 
-/* ============================================================================
-   TOP NAV: classic horizontal list of links separated by pipes
-   ========================================================================= */
+ /* kill the main canvas */
+body.retro .hero-canvas { display: none; }      
+
+/* top nav*/
 body.retro .topnav {
   position: static;
   transform: none;
@@ -112,9 +108,7 @@ body.retro .topnav-links a { color: var(--r-link) !important; margin: 0 6px; }
 body.retro .topnav-links a + a::before { content: ' | '; color: #000; }
 body.retro .topnav-links a.is-active { color: var(--r-link-act) !important; }
 
-/* ============================================================================
-   "Welcome!" banner (injected by JS)
-   ========================================================================= */
+/*  welcome banner (injected by JS)  */
 body.retro .retro-welcome {
   margin: 18px auto 6px;
   font-family: 'Comic Sans MS', cursive;
@@ -124,9 +118,7 @@ body.retro .retro-welcome {
   animation: retro-wiggle 1.6s ease-in-out infinite;
 }
 
-/* ============================================================================
-   HERO
-   ========================================================================= */
+/*  hero  */
 body.retro .hero {
   background: transparent;
   border-bottom: 6px ridge #ffd700;
@@ -189,9 +181,7 @@ body.retro .btn:hover { background: #ffff80; color: #000; border-color: #ffffff;
 body.retro .btn:active { border-style: inset; }
 body.retro .btn-primary { background: #ffff00; }
 
-/* ============================================================================
-   "Under construction" / live counter banner (injected by JS)
-   ========================================================================= */
+/*  under-construction / counter banner (injected by JS)  */
 body.retro .retro-decor {
   text-align: center;
   background: #000;
@@ -234,9 +224,7 @@ body.retro .retro-decor .netscape {
   margin: 6px 12px;
 }
 
-/* ============================================================================
-   Marquee
-   ========================================================================= */
+/*  marquee  */
 body.retro .retro-marquee {
   font-family: 'Comic Sans MS', cursive;
   font-size: 1.3rem;
@@ -247,9 +235,7 @@ body.retro .retro-marquee {
   padding: 6px 0;
 }
 
-/* ============================================================================
-   SECTIONS
-   ========================================================================= */
+/*  sections  */
 body.retro .section { padding: 1rem; background: transparent !important; }
 body.retro .section-inner { max-width: 900px; margin: 0 auto; }
 body.retro .section h2 {
@@ -293,10 +279,7 @@ body.retro #about .section-inner {
 body.retro #about p { color: #000; max-width: none; text-align: center; font-size: 1.05rem; }
 body.retro #about strong { background: #ffff00; color: #000; padding: 0 3px; border-bottom: 2px solid #000; }
 
-/* ============================================================================
-   CARDS — flatten everything. No grid, no shadows, no rounded corners.
-   Each "card" is a centered stacked block. Rainbow HRs between them.
-   ========================================================================= */
+/*  cards: flattened, centered, rainbow HRs between  */
 body.retro .grid {
   display: block !important;
   max-width: 760px;
@@ -462,9 +445,38 @@ body.retro .joke-badge {
   margin: 0 0 .25em;
 }
 
-/* ============================================================================
-   FILTER BAR
-   ========================================================================= */
+/*  statistics section (charts)  */
+body.retro .stats-headline {
+  background: var(--r-paper);
+  color: #000;
+  border: 3px ridge #ffd700;
+  padding: 8px 12px;
+  display: inline-block;
+  font-family: 'Courier New', monospace;
+}
+body.retro .stats-headline strong { color: var(--r-link-act); background: #ffff00; padding: 0 4px; }
+body.retro .stats-grid {
+  grid-template-columns: 1fr;     /* stack in retro */
+  max-width: 700px;
+  margin: 0 auto;
+}
+body.retro .stats-chart {
+  background: var(--r-paper-2);
+  color: #000;
+  border: 5px ridge #ffd700;
+  border-radius: 0;
+  box-shadow: 8px 8px 0 #000;
+}
+body.retro .stats-chart figcaption { color: #000; }
+body.retro .stats-chart .swatch { border: 1px solid #000; }
+body.retro .chart { background: #ffffe0; border: 2px inset #888; border-radius: 0; }
+
+/* per-paper chart inside expanded card (retro) */
+body.retro .paper-chart-wrap figcaption { color: #000; }
+body.retro .paper-chart-wrap .swatch { border: 1px solid #000; }
+body.retro .paper-chart { background: #ffffe0; border: 2px inset #888; border-radius: 0; }
+
+/*  filter bar  */
 body.retro .filterbar {
   background: var(--r-paper);
   border: 4px ridge #ffffff;
@@ -508,9 +520,7 @@ body.retro .filter-segmented {
 }
 body.retro .filter-toggle { color: #000; }
 
-/* ============================================================================
-   TALKS LIST
-   ========================================================================= */
+/*  talks list  */
 body.retro .talk-list { text-align: left; max-width: 800px; margin: 0 auto; }
 body.retro .talk-cat-block {
   background: var(--r-paper-2);
@@ -563,9 +573,7 @@ body.retro .cat-badge {
   font-family: 'Times New Roman', serif;
 }
 
-/* ============================================================================
-   SOFTWARE — single column, table-style
-   ========================================================================= */
+/*  software: single column, table-style  */
 body.retro #softwareCards { max-width: 760px; margin: 0 auto; }
 body.retro .sw-card {
   background: var(--r-paper-2);
@@ -585,9 +593,7 @@ body.retro .sw-install { background: #000; border: 2px inset #888; }
 body.retro .sw-install code { background: #000; color: var(--r-green); }
 body.retro .sw-links { justify-content: center; }
 
-/* ============================================================================
-   FOOTER + paper-nav (prev / random / next → INSPIRE pages)
-   ========================================================================= */
+/*  footer + paper-nav (prev/random/next to INSPIRE)  */
 body.retro .site-footer {
   background: transparent;
   border-top: 6px ridge #ffd700;
@@ -622,9 +628,7 @@ body.retro .retro-lastupdated {
   margin-top: 8px;
 }
 
-/* ============================================================================
-   ANIMATIONS
-   ========================================================================= */
+/*  animations  */
 @keyframes retro-blink { to { visibility: hidden; } }
 @keyframes retro-wiggle {
   0%, 100% { transform: rotate(-2deg); }
